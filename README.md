@@ -19,6 +19,12 @@ Scenario Quality Checker to aplikacja służąca do sprawdzania scenariuszy. W p
 - Scrum Master - Amelia Michalska
 - Proxy Product Owner - [...]
 
+## Dokumentacja projektu
+
+Arkusz kalkulacyjny zawierający opis projektu, Product Backlog oraz Sprint Backlog:
+
+[Scenario Quality Checker](https://docs.google.com/spreadsheets/d/1_0_cREuXOONatJELLZjr_d3oV6aZGjtv/edit?usp=sharing&ouid=105592648523547721352&rtpof=true&sd=true)
+
 ## Zakres Sprintu
 
 Do Sprintu #1 wybrano:
