@@ -67,7 +67,7 @@ Do Sprintu #1 wybrano:
 ## Wymagania środowiskowe
 
 - Java JDK 11
-- Apache Maven
+- Maven
 
 Projekt wykorzystuje Spring Boot 2.3.3.RELEASE.
 Konfiguracja projektu znajduje się w pliku `pom.xml`.
