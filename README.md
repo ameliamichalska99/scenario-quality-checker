@@ -63,6 +63,28 @@ Do Sprintu #1 wybrano:
 - Bibliotekarz zatwierdza dodanie książki.
 - System informuje o poprawnym dodaniu książki.
 
+
+## Wymagania środowiskowe
+
+- Java JDK 11
+- Apache Maven
+
+Projekt wykorzystuje Spring Boot 2.3.3.RELEASE.
+Konfiguracja projektu znajduje się w pliku `pom.xml`.
+
+## Budowanie i uruchamianie projektu
+
+Budowanie projektu:
+
+`mvn verify`
+
+Uruchamianie aplikacji:
+
+`mvn spring-boot:run`
+
+Aplikacja jest dostępna pod adresem:
+http://localhost:8080
+
 ## Daily Scrum
 
 Spotkania Daily Scrum odbywają się zdalnie w środy i niedziele o godzinie 20:00.
