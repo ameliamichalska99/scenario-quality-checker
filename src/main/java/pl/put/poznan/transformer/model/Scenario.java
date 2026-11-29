@@ -1,12 +1,15 @@
 package pl.put.poznan.transformer.model;
 
+import pl.put.poznan.transformer.logic.visitor.ScenarioElement;
+import pl.put.poznan.transformer.logic.visitor.ScenarioVisitor;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Scenariusz z tytułem, aktorami i krokami.
  */
-public class Scenario{
+public class Scenario implements ScenarioElement{
 
     /** Tytuł scenariusza. */
     private String tytul;
@@ -42,4 +45,15 @@ public class Scenario{
         return kroki;
     }
     public void setSteps(List<Step> kroki){
-        this.kroki = kroki;}}
+        this.kroki = kroki;}
+    /**
+     * Przekazuje scenariusz i kroki wizytatorowi.
+     * @param wizytator wykonujący operacje
+     */
+    @Override
+    public void accept(ScenarioVisitor wizytator) {
+        wizytator.visit(this);
+        for (Step krok :kroki) {
+            krok.accept(wizytator);}
+    }
+}
