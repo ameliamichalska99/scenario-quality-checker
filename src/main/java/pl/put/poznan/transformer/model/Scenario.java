@@ -33,7 +33,9 @@ public class Scenario implements ScenarioElement{
         return aktorzy;
     }
     public void setActors(List<String> aktorzy){
-        this.aktorzy = aktorzy;
+        if (aktorzy != null) {
+            this.aktorzy = aktorzy;
+        }
     }
     public String getSystemActor(){
         return aktorSystemowy;
@@ -45,7 +47,10 @@ public class Scenario implements ScenarioElement{
         return kroki;
     }
     public void setSteps(List<Step> kroki){
-        this.kroki = kroki;}
+        if (kroki != null) {
+            this.kroki = kroki;
+        }
+    }
     /**
      * Przekazuje scenariusz i kroki wizytatorowi.
      * @param wizytator wykonujący operacje
