@@ -29,9 +29,7 @@ public class Step implements ScenarioElement{
         return podkroki;
     }
     public void setSubSteps(List<Step> podkroki){
-        if (podkroki != null) {
-            this.podkroki = podkroki;
-        }
+        this.podkroki = podkroki;
     }
 
     /**
