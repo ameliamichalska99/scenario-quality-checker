@@ -1,44 +1,22 @@
 package pl.put.poznan.transformer.rest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
 import org.springframework.web.bind.annotation.*;
-import pl.put.poznan.transformer.logic.ScenarioQualityChecker;
+import pl.put.poznan.transformer.model.Scenario;
 
-import java.util.Arrays;
-
-
+/**
+ * Kontroler REST scenariusza.
+ */
 @RestController
-@RequestMapping("/{text}")
-public class ScenarioQualityCheckerController {
+@RequestMapping("/scenario")
+public class ScenarioQualityCheckerController{
 
-    private static final Logger logger = LoggerFactory.getLogger(ScenarioQualityCheckerController.class);
-
-    @RequestMapping(method = RequestMethod.GET, produces = "application/json")
-    public String get(@PathVariable String text,
-                      @RequestParam(value="transforms", defaultValue="upper,escape") String[] transforms) {
-
-        // log the parameters
-        logger.debug(text);
-        logger.debug(Arrays.toString(transforms));
-
-        // perform the transformation, you should run your logic here, below is just a silly example
-        ScenarioQualityChecker transformer = new ScenarioQualityChecker(transforms);
-        return transformer.transform(text);
+    /**
+     * Pobiera scenariusz przesłany w JSON.
+     * @param scenariusz przesłany scenariusz
+     * @return otrzymany scenariusz
+     */
+    @PostMapping
+    public Scenario post(@RequestBody Scenario scenariusz){
+        return scenariusz;
     }
-
-    @RequestMapping(method = RequestMethod.POST, produces = "application/json")
-    public String post(@PathVariable String text,
-                       @RequestBody String[] transforms) {
-
-        // log the parameters
-        logger.debug(text);
-        logger.debug(Arrays.toString(transforms));
-
-        // perform the transformation, you should run your logic here, below is just a silly example
-        ScenarioQualityChecker transformer = new ScenarioQualityChecker(transforms);
-        return transformer.transform(text);
-    }
-
-
-
 }
