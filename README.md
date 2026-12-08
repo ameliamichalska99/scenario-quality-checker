@@ -17,7 +17,7 @@ Scenario Quality Checker to aplikacja służąca do sprawdzania scenariuszy. W p
 
 - Product Owner - dr inż. Wojciech Complak
 - Scrum Master - Amelia Michalska
-- Proxy Product Owner - [...]
+- Proxy Product Owner - Martyna Wyrobek
 
 ## Dokumentacja projektu
 
