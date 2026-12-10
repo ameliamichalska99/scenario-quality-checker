@@ -6,24 +6,12 @@ import pl.put.poznan.transformer.model.Step;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Wizytator wyszukujący kroki, które nie zaczynają się od aktora.
- * Słowa kluczowe IF, ELSE i FOR EACH na początku kroku są pomijane.
- */
 public class InvalidStepsVisitor implements ScenarioVisitor {
 
-    /** Słowa kluczowe, które pomijamy na początku kroku. */
     private static final String[] SLOWA_KLUCZOWE = {"IF", "ELSE", "FOR EACH"};
-
-    /** Aktorzy scenariusza (razem z aktorem systemowym). */
     private List<String> aktorzy = new ArrayList<>();
-    /** Znalezione błędne kroki. */
     private List<Step> bledneKroki = new ArrayList<>();
 
-    /**
-     * Zapamiętuje aktorów scenariusza.
-     * @param scenariusz odwiedzany scenariusz
-     */
     @Override
     public void visit(Scenario scenariusz) {
         aktorzy = new ArrayList<>();
@@ -35,10 +23,6 @@ public class InvalidStepsVisitor implements ScenarioVisitor {
         }
     }
 
-    /**
-     * Sprawdza czy krok zaczyna się od aktora, jeśli nie to dodaje go do listy.
-     * @param krok odwiedzany krok
-     */
     @Override
     public void visit(Step krok) {
         String tekst = krok.getText();
@@ -59,11 +43,6 @@ public class InvalidStepsVisitor implements ScenarioVisitor {
         }
     }
 
-    /**
-     * Usuwa słowo kluczowe (i ewentualny dwukropek) z początku tekstu.
-     * @param tekst tekst kroku
-     * @return tekst bez słowa kluczowego
-     */
     private String pominSlowoKluczowe(String tekst) {
         for (String slowo : SLOWA_KLUCZOWE) {
             if (tekst.startsWith(slowo)) {
@@ -77,10 +56,6 @@ public class InvalidStepsVisitor implements ScenarioVisitor {
         return tekst;
     }
 
-    /**
-     * Zwraca listę kroków, które nie zaczynają się od aktora.
-     * @return lista błędnych kroków (pusta jeśli wszystkie są poprawne)
-     */
     public List<Step> getInvalidSteps() {
         return bledneKroki;
     }
