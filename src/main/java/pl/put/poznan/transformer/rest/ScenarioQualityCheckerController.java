@@ -1,22 +1,49 @@
 package pl.put.poznan.transformer.rest;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
+import pl.put.poznan.transformer.logic.ScenarioQualityChecker;
 import pl.put.poznan.transformer.model.Scenario;
+import pl.put.poznan.transformer.model.Step;
 
-/**
- * Kontroler REST scenariusza.
- */
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/scenario")
-public class ScenarioQualityCheckerController{
+public class ScenarioQualityCheckerController {
 
-    /**
-     * Pobiera scenariusz przesłany w JSON.
-     * @param scenariusz przesłany scenariusz
-     * @return otrzymany scenariusz
-     */
-    @PostMapping
-    public Scenario post(@RequestBody Scenario scenariusz){
-        return scenariusz;
-    }
-}
+    private static final Logger logger =
+            LoggerFactory.getLogger(ScenarioQualityCheckerController.class);
+
+    private final ScenarioQualityChecker checker = new ScenarioQualityChecker();
+
+    @PostMapping("/count")
+    public int countSteps(@RequestBody Scenario scenariusz) {
+        logger.info("Zliczanie krokow");
+        logger.debug("Scenariusz: {}", scenariusz.getTitle());
+
+        return checker.countSteps(scenariusz);}
+
+    @PostMapping("/keywords")
+    public int countKeywordSteps(@RequestBody Scenario scenariusz) {
+        logger.info("Zliczanie slow kluczowych");
+        logger.debug("Scenariusz: {}", scenariusz.getTitle());
+
+        return checker.countKeywordSteps(scenariusz);}
+
+    @PostMapping("/invalid")
+    public List<Step> findInvalidSteps(@RequestBody Scenario scenariusz) {
+        logger.info("Wyszukiwanie blednych krokow");
+        logger.debug("Scenariusz: {}", scenariusz.getTitle());
+
+        return checker.findInvalidSteps(scenariusz);}
+
+    @PostMapping("/numbered")
+    public Map<String, String> generateNumberedScenario(@RequestBody Scenario scenariusz) {
+        logger.info("Numerowanie scenariusza");
+        logger.debug("Scenariusz: {}", scenariusz.getTitle());
+
+        return Map.of("scenario", checker.generateNumberedScenario(scenariusz));
+    }}

@@ -1,18 +1,32 @@
 package pl.put.poznan.transformer.logic;
 
-/**
- * This is just an example to show that the logic should be outside the REST service.
- */
+import pl.put.poznan.transformer.logic.visitor.CountStepsVisitor;
+import pl.put.poznan.transformer.logic.visitor.InvalidStepsVisitor;
+import pl.put.poznan.transformer.logic.visitor.KeywordCountingVisitor;
+import pl.put.poznan.transformer.logic.visitor.NumberedScenarioVisitor;
+import pl.put.poznan.transformer.model.Scenario;
+import pl.put.poznan.transformer.model.Step;
+
+import java.util.List;
+
 public class ScenarioQualityChecker {
 
-    private final String[] transforms;
+    public int countSteps(Scenario scenariusz) {
+        CountStepsVisitor visitor = new CountStepsVisitor();
+        scenariusz.accept(visitor);
+        return visitor.getCount();}
 
-    public ScenarioQualityChecker(String[] transforms){
-        this.transforms = transforms;
-    }
+    public int countKeywordSteps(Scenario scenariusz) {
+        KeywordCountingVisitor visitor = new KeywordCountingVisitor();
+        scenariusz.accept(visitor);
+        return visitor.getCount();}
 
-    public String transform(String text){
-        // of course, normally it would do something based on the transforms
-        return text.toUpperCase();
-    }
-}
+    public List<Step> findInvalidSteps(Scenario scenariusz) {
+        InvalidStepsVisitor visitor = new InvalidStepsVisitor();
+        scenariusz.accept(visitor);
+        return visitor.getInvalidSteps();}
+
+    public String generateNumberedScenario(Scenario scenariusz) {
+        NumberedScenarioVisitor visitor = new NumberedScenarioVisitor();
+        scenariusz.accept(visitor);
+        return visitor.getNumberedScenario();}}
