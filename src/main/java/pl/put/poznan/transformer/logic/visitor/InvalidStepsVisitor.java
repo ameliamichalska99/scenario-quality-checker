@@ -33,7 +33,7 @@ public class InvalidStepsVisitor implements ScenarioVisitor {
 
         boolean poprawny = false;
         for (String aktor : aktorzy) {
-            if (aktor != null && !aktor.isEmpty() && tekst.startsWith(aktor)) {
+            if (aktor != null && !aktor.isEmpty() && zaczynaSieOd(tekst, aktor)) {
                 poprawny = true;
                 break;
             }
@@ -45,7 +45,7 @@ public class InvalidStepsVisitor implements ScenarioVisitor {
 
     private String pominSlowoKluczowe(String tekst) {
         for (String slowo : SLOWA_KLUCZOWE) {
-            if (tekst.startsWith(slowo)) {
+            if (zaczynaSieOd(tekst, slowo)) {
                 String reszta = tekst.substring(slowo.length());
                 if (reszta.startsWith(":")) {
                     reszta = reszta.substring(1);
@@ -54,6 +54,19 @@ public class InvalidStepsVisitor implements ScenarioVisitor {
             }
         }
         return tekst;
+    }
+
+    private boolean zaczynaSieOd(String tekst, String poczatek) {
+        if (!tekst.startsWith(poczatek)) {
+            return false;
+        }
+
+        if (tekst.length() == poczatek.length()) {
+            return true;
+        }
+
+        char znak = tekst.charAt(poczatek.length());
+        return !Character.isLetterOrDigit(znak);
     }
 
     public List<Step> getInvalidSteps() {
