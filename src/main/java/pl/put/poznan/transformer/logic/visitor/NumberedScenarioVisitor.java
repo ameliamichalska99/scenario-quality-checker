@@ -4,18 +4,10 @@ import pl.put.poznan.transformer.model.Step;
 
 import java.util.List;
 
-/**
- * Wizytator tworzący tekst scenariusza z numeracją kroków.
- */
 public class NumberedScenarioVisitor implements ScenarioVisitor {
 
-    /** Ponumerowany tekst scenariusza. */
     private String wynik ="";
 
-    /**
-     * Odwiedza scenariusz i numeruje jego kroki.
-     * @param scenariusz analizowany scenariusz
-     */
     @Override
     public void visit(Scenario scenariusz) {
         wynik ="";
@@ -31,19 +23,9 @@ public class NumberedScenarioVisitor implements ScenarioVisitor {
         numberSteps(scenariusz.getSteps(), "", 0);
     }
 
-    /**
-     * Odwiedza krok.
-     * @param krok odwiedzany krok
-     */
     @Override
     public void visit(Step krok) {}
 
-    /**
-     * Rekurencyjnie numeruje kroki i podkroki.
-     * @param kroki lista kroków
-     * @param prefiks prefiks numeru
-     * @param poziom poziom zagnieżdżenia
-     */
     private void numberSteps(List<Step> kroki, String prefiks, int poziom) {
         if (kroki == null) {
             return;}
@@ -64,10 +46,6 @@ public class NumberedScenarioVisitor implements ScenarioVisitor {
         }
     }
 
-    /**
-     * Zwraca ponumerowany scenariusz.
-     * @return tekst scenariusza
-     */
     public String getNumberedScenario() {
         return wynik.trim();
     }

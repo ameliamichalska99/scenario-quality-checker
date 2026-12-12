@@ -6,17 +6,9 @@ import pl.put.poznan.transformer.model.Step;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Ogranicza scenariusz do wybranego poziomu zagnieżdżenia kroków.
- */
+
 public class ScenarioLevelLimiter {
 
-    /**
-     * Zwraca kopię scenariusza przyciętą do podanego poziomu.
-     * @param scenariusz oryginalny scenariusz
-     * @param poziom maksymalny poziom (1 to tylko kroki główne)
-     * @return nowy scenariusz
-     */
     public Scenario limitLevel(Scenario scenariusz, int poziom) {
         Scenario nowy = new Scenario();
         nowy.setTitle(scenariusz.getTitle());
