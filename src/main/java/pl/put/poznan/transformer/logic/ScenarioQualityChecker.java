@@ -29,4 +29,8 @@ public class ScenarioQualityChecker {
     public String generateNumberedScenario(Scenario scenariusz) {
         NumberedScenarioVisitor visitor = new NumberedScenarioVisitor();
         scenariusz.accept(visitor);
-        return visitor.getNumberedScenario();}}
+        return visitor.getNumberedScenario();}
+
+public Scenario limitLevel(Scenario scenariusz, int poziom) {
+    ScenarioLevelLimiter limiter = new ScenarioLevelLimiter();
+    return limiter.limitLevel(scenariusz, poziom);}}
