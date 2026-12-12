@@ -36,6 +36,11 @@ Do Sprintu #1 wybrano:
 
 Łączna wartość Business Value: 4.
 
+Dodatkowo w ramach Sprintu #1 zrealizowano:
+
+- PB5 - Generowanie tekstowej postaci scenariusza z numeracją kroków
+- PB6 - Ograniczanie scenariusza do wybranego poziomu zagnieżdżenia
+
 ## Notacja scenariuszy
 
 - Scenariusz zawiera nagłówek określający jego tytuł i aktorów (zewnętrznych oraz system)
@@ -84,6 +89,71 @@ Uruchamianie aplikacji:
 
 Aplikacja jest dostępna pod adresem:
 http://localhost:8080
+
+## REST API
+
+Aplikacja udostępnia następujące endpointy:
+
+    POST /scenario/count - zliczanie wszystkich kroków scenariusza
+
+    POST /scenario/keywords - zliczanie kroków rozpoczynających się od słów kluczowych
+
+    POST /scenario/invalid - wyszukiwanie kroków nierozpoczynających się od aktora
+
+    POST /scenario/numbered - generowanie scenariusza z numeracją kroków
+
+    POST /scenario/limit?level=N - ograniczanie scenariusza do wybranego poziomu zagnieżdżenia
+
+Przykładowy JSON:
+```
+{
+  "title": "Test",
+  "actors": ["Anna"],
+  "systemActor": "System",
+  "steps": [
+    {
+      "text": "Anna zaczyna",
+      "subSteps": [
+        {
+          "text": "System odpowiada",
+          "subSteps": []
+        }
+      ]
+    }
+  ]
+}
+```
+Przykładowe wywołanie endpointu zliczającego kroki:
+```
+curl --json '{"title":"Test","actors":["Anna"],"systemActor":"System","steps":[{"text":"Anna zaczyna","subSteps":[{"text":"System odpowiada","subSteps":[]}]}]}' http://localhost:8080/scenario/count
+```
+Dla powyższego przykładu oczekiwanym wynikiem jest:
+```
+2
+```
+Endpointy REST zostały również sprawdzone ręcznie przy użyciu curl oraz Postmana.
+
+## Continuous Integration
+
+Projekt korzysta z GitHub Actions. Po zmianach przesłanych do repozytorium automatycznie uruchamiany jest proces budowania projektu za pomocą Mavena.
+
+## Dokumentacja kodu
+
+Dokumentacja Javadoc jest generowana automatycznie podczas budowania projektu.
+
+Pełną dokumentację techniczną przygotowano dla:
+
+    Scenario
+
+    Step
+
+    CountStepsVisitor
+
+    ScenarioVisitor
+
+## Wzorzec projektowy
+
+Do analizy scenariuszy wykorzystano wzorzec Visitor. Pozwala on wykonywać różne operacje na scenariuszu i jego zagnieżdżonych krokach bez dodawania każdej operacji bezpośrednio do klas modelu.
 
 ## Daily Scrum
 
