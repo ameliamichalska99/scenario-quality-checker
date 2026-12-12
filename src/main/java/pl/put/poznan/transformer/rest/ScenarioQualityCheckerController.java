@@ -45,5 +45,13 @@ public class ScenarioQualityCheckerController {
         logger.info("Numerowanie scenariusza");
         logger.debug("Scenariusz: {}", scenariusz.getTitle());
 
-        return Map.of("scenario", checker.generateNumberedScenario(scenariusz));
-    }}
+        return Map.of("scenario", checker.generateNumberedScenario(scenariusz));}
+
+    @PostMapping("/limit")
+    public Scenario limitLevel(@RequestBody Scenario scenariusz,
+                               @RequestParam("level") int poziom) {
+        logger.info("Ograniczanie poziomu scenariusza");
+        logger.debug("Scenariusz: {}, poziom: {}", scenariusz.getTitle(), poziom);
+
+        return checker.limitLevel(scenariusz, poziom);}
+}
