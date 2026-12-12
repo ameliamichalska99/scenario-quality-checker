@@ -3,7 +3,11 @@ package pl.put.poznan.transformer.logic.visitor;
 import pl.put.poznan.transformer.model.Scenario;
 import pl.put.poznan.transformer.model.Step;
 /**
- * Interfejs wizytatora dla scenariusza i kroków.
+ * Interfejs wizytatora dla elementów scenariusza.
+ * Określa metody potrzebne do odwiedzenia całego scenariusza
+ * oraz pojedynczego kroku.
+ * Klasy implementujące ten interfejs mogą wykonywać na tych
+ * elementach różne operacje, na przykład zliczanie kroków.
  */
 public interface ScenarioVisitor {
     /**
@@ -12,7 +16,7 @@ public interface ScenarioVisitor {
      */
     void visit(Scenario scenariusz);
     /**
-     * Odwiedza krok.
+     * Odwiedza pojedynczy krok scenariusza.
      * @param krok odwiedzany krok
      */
     void visit(Step krok);
