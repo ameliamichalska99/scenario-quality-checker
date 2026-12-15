@@ -87,6 +87,14 @@ Uruchamianie aplikacji:
 
 `mvn spring-boot:run`
 
+Lub poprzez Jar:
+
+`java -jar scenario-quality-checker-0.1.jar`
+
+Rozpakowanie pliku Javadoc:
+
+`unzip -o scenario-quality-checker-0.1-javadoc.jar -d javadoc`
+
 Aplikacja jest dostępna pod adresem:
 http://localhost:8080
 
